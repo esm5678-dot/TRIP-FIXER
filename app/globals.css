@@ -782,3 +782,20 @@ textarea {
 @media (max-width: 360px) {
   .language span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 }
+.install-help {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.install-help summary {
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.install-help p { margin: 0 0 8px; }
+html[data-native-app] .install-help { display: none; }
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .install-help { display: none; }
+}

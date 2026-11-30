@@ -922,5 +922,29 @@
     "zh-Hans": "上一步",
     "fr": "Retour",
     "ko": "이전"
+  },
+  "Save to your home screen": {
+    "ja": "ホーム画面に追加する方法",
+    "zh-Hans": "如何添加到主屏幕",
+    "fr": "Ajouter à l’écran d’accueil",
+    "ko": "홈 화면에 추가하는 방법"
+  },
+  "iPhone: Open this page in Safari. Tap Share, then Add to Home Screen. If offered, turn on Open as Web App and tap Add.": {
+    "ja": "iPhone：Safariでこのページを開き、共有 →「ホーム画面に追加」をタップします。「Webアプリとして開く」が表示されたらオンにして追加します。",
+    "zh-Hans": "iPhone：在 Safari 中打开此页面，轻点“分享”→“添加到主屏幕”。如果看到“作为网页 App 打开”，请将其打开，然后轻点“添加”。",
+    "fr": "iPhone : ouvrez cette page dans Safari, touchez Partager, puis Sur l’écran d’accueil. Si l’option s’affiche, activez Ouvrir comme app web, puis touchez Ajouter.",
+    "ko": "iPhone: Safari에서 이 페이지를 열고 공유 → 홈 화면에 추가를 누르세요. ‘웹 앱으로 열기’가 보이면 켠 뒤 추가하세요."
+  },
+  "Android: Open this page in Chrome. In the menu, choose Add to Home screen, then Install if offered.": {
+    "ja": "Android：Chromeでこのページを開き、メニューの「ホーム画面に追加」を選びます。「インストール」が表示されたらタップします。",
+    "zh-Hans": "Android：在 Chrome 中打开此页面，从菜单中选择“添加到主屏幕”。如果看到“安装”，请点按它。",
+    "fr": "Android : ouvrez cette page dans Chrome. Dans le menu, choisissez Ajouter à l’écran d’accueil, puis Installer si cette option s’affiche.",
+    "ko": "Android: Chrome에서 이 페이지를 열고 메뉴 → 홈 화면에 추가를 누르세요. ‘설치’가 보이면 선택하세요."
+  },
+  "An internet connection is required to check your plan.": {
+    "ja": "プランの確認にはインターネット接続が必要です。",
+    "zh-Hans": "查看行程需要连接互联网。",
+    "fr": "Une connexion Internet est nécessaire pour vérifier votre programme.",
+    "ko": "일정을 확인하려면 인터넷에 연결해야 합니다."
   }
 }
