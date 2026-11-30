@@ -9,7 +9,8 @@
   "scripts": {
     "build": "node build.mjs",
     "sync:android": "npm run build && cap sync android",
-    "sync:ios": "npm run build && cap sync ios"
+    "sync:ios": "npm run build && cap sync ios",
+    "capacitor:sync:after": "node launcher-icons.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",
-    "esbuild": "0.25.12"
+    "esbuild": "0.25.12",
+    "sharp": "0.35.5"
   }
 }

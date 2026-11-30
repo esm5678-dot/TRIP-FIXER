@@ -46,3 +46,9 @@
 
 Higgsfield의 화면비 선택지는 모델마다 다르다. 위 설정은 설계일의 모델 카탈로그와 견적 기준이다. [Higgsfield 공식 화면비·음성 안내](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-lipsync-voiceover-and-aspect-ratios)
 
+
+## 편집 시안과 실제 화면
+
+[30초 무음 편집 시안 MP4](promo/storyboard.mp4) · [사진 목표에서 직원 질문을 연 실제 앱 화면](promo/photo-goal.png) · [무대 영상이 필수일 때의 복귀 화면](promo/stage-goal.png)
+
+시안은 720×1280, 30fps의 30초 무음 파일이다. 도입에는 생성 예정 표시가 들어가 있고 본문은 실제 웹 앱을 모바일 뷰포트에서 캡처한 정지 화면으로 구성했다. 최종 납품 때 도입을 Higgsfield 생성 컷으로 교체하고 두 기기에서 녹화한 앱 화면과 팀 내레이션을 넣어 1080×1920으로 출력한다.
