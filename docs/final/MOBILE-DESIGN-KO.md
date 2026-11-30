@@ -1,5 +1,7 @@
 # TRIP FIXER · 모바일 여행 복구 설계 결정서
 
+11월 30일 추가한 [두 휴대폰 검수표](MOBILE-ACCEPTANCE-KO.md)와 [시간·목적 대조 시험](DECISIONS-KO.md)에 실제로 확인할 단계와 기대 결과가 있다.
+
 서울관광 프롬프톤 트랙 1 | 설계 검토 2026-11-27 | [코드 기준 1bbbe62](https://github.com/esm5678-dot/TRIP-FIXER/tree/1bbbe62bad8afa4650b5d793c8ffbf297f43daa8) · [휴대폰 화면 3장](../mobile-preview.jpg) · [리허설 앱](https://trip-fixer-rehearsal.vercel.app)
 
 **서울에서 일정이 틀어졌을 때, 처음 원했던 경험과 다음 약속을 함께 지킬 수 있는 행동 한 가지를 알려 준다.** 추천하는 본선 범위는 하이커 그라운드 2층 무대, 3층 포토존, 청계천 광교 진입로의 세 활동이다. 개발 우선순위는 이미 표시한 답을 *언제 거둬들여야 하는지* 정확히 정하는 것이다.

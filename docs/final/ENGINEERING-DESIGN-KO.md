@@ -1,5 +1,7 @@
 # TRIP FIXER 기술 설계 및 검수 기준
 
+시간 경계와 동선은 [판정 시험 T1~T7](DECISIONS-KO.md), 영어 메모·관광 정보는 [검수표 A1~A8](AI-DATA-ACCEPTANCE-KO.md)에서 본선 기준을 확인한다.
+
 2026년 11월 26일 · 트랙 1 · 리허설 구현 대조본
 
 서울에서 일정이 틀어진 외국인 여행자가 **경험의 목적과 다음 약속을 유지하면서 할 수 있는 행동 하나**를 고른다. 기술 검수자는 사용자가 바꾸지 않은 조건이 보존됐는지, 후보를 낸 이유와 아직 모르는 사항이 화면에 드러나는지 확인한다. 이 문서는 현장 개발 전 검토 기록이다. [대조한 구현 커밋](https://github.com/esm5678-dot/TRIP-FIXER/tree/4caabaab944bc4a86e1445e566e282e2e3a41f76) · [시스템 설계 초안](https://github.com/esm5678-dot/TRIP-FIXER/blob/main/docs/SYSTEM-DESIGN-KO.md)
