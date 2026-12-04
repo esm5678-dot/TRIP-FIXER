@@ -1,0 +1,106 @@
+name: Native rehearsal packages
+
+on:
+  pull_request:
+    paths:
+      - 'mobile/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'data/**'
+      - 'app/globals.css'
+      - 'public/**'
+      - 'package*.json'
+      - '.github/workflows/native-rehearsal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-rehearsal-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+          - platform: ios
+            runner: macos-26
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install shared UI dependencies and run existing tests
+        run: |
+          npm ci
+          npm test
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+      - name: Bundle the local app
+        working-directory: mobile
+        run: npm run build
+      - name: Test packaged screens and the native bridge contract in Chromium
+        if: matrix.platform == 'android'
+        run: |
+          npx --no-install playwright install --with-deps chromium --only-shell
+          node mobile/verify-bundle.mjs
+      - uses: actions/setup-java@v4
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK packages
+        if: matrix.platform == 'android'
+        run: |
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+      - name: Create and synchronize the platform
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        working-directory: mobile
+        run: |
+          if [ ! -d "$PLATFORM" ]; then npx --no-install cap add "$PLATFORM"; fi
+          npx --no-install cap sync "$PLATFORM"
+      - name: Build Android debug APK and verify bundled HTML
+        if: matrix.platform == 'android'
+        working-directory: mobile/android
+        shell: bash
+        run: |
+          bash ./gradlew --no-daemon :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          unzip -p "$apk" assets/public/index.html | cmp - app/src/main/assets/public/index.html
+          "${ANDROID_HOME}/build-tools/36.0.0/apksigner" verify "$apk"
+          mkdir -p ../../artifacts
+          cp "$apk" ../../artifacts/TRIP-FIXER-android-debug.apk
+      - name: Build iOS simulator app and verify bundled HTML
+        if: matrix.platform == 'ios'
+        working-directory: mobile
+        shell: bash
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/trip-fixer-ios" \
+            CODE_SIGNING_ALLOWED=NO build
+          product="$RUNNER_TEMP/trip-fixer-ios/Build/Products/Debug-iphonesimulator/App.app"
+          cmp "$product/public/index.html" ios/App/App/public/index.html
+          mkdir -p ../artifacts
+          ditto -c -k --keepParent "$product" ../artifacts/TRIP-FIXER-ios-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trip-fixer-${{ matrix.platform }}-${{ github.run_number }}
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 7

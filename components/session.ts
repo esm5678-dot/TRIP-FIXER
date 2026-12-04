@@ -67,14 +67,24 @@ export function save(result: Result | null) {
     /* A visitor can use this screen with browser storage disabled. */
   }
 }
-async function post<T>(data: unknown): Promise<T> {
-  const response = await fetch("/api/recover", {
+type RecoveryTransport = (data: unknown) => Promise<Response>;
+
+let send: RecoveryTransport = (data) =>
+  fetch("/api/recover", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     cache: "no-store",
     body: JSON.stringify(data),
     signal: AbortSignal.timeout(10000),
   });
+
+// The native entry installs its HTTPS transport before mounting the same screens.
+export function setRecoveryTransport(transport: RecoveryTransport) {
+  send = transport;
+}
+
+async function post<T>(data: unknown): Promise<T> {
+  const response = await send(data);
   if (!response.ok) {
     const message = await response.json().catch(() => null);
     throw new Error(message?.error ?? "The request failed. Please try again.");

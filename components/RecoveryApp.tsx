@@ -274,6 +274,12 @@ function TripScreen({
           )}
         </div>
       </main>
+      <details className="install-help">
+        <summary>{t("Save to your home screen")}</summary>
+        <p>{t("iPhone: Open this page in Safari. Tap Share, then Add to Home Screen. If offered, turn on Open as Web App and tap Add.")}</p>
+        <p>{t("Android: Open this page in Chrome. In the menu, choose Add to Home screen, then Install if offered.")}</p>
+        <p>{t("An internet connection is required to check your plan.")}</p>
+      </details>
       <footer className="page-footer">
         <span>{t("Trip Fixer · Seoul rehearsal edition")}</span>
         <a
