@@ -14,4 +14,11 @@
 
 - 실모델 정확도·지연·비용은 미측정이다. 키 미설정, HTTPS 연결 실패, 빈 응답은 목표 버튼으로 복구한다.
 - 잠금파일 SBOM 65개 중 14개 플랫폼 선택 항목에 LGPL 표기가 있다. 본선 배포물과 재단 인수 기준을 대조한다.
-- 공식 링크·버전·라이선스 전문은 GitHub의 docs/SOURCES.md, package-lock.json, public/third-party.txt에서 확인한다.
+- [잠금파일](../../package-lock.json)은 패키지 버전, [SBOM](../sbom.cdx.json)은 구성 목록, [제3자 고지](../../public/third-party.txt)는 인계하는 원문을 확인하는 데 쓴다. 본선 인수본은 당일 저장소와 실제 배포 기준으로 새로 만든다.
+
+### 인수자가 확인할 두 가지
+
+1. **어느 앱의 부품인가.** 12월 6일 백엔드 검토에서 리허설 웹의 잠금파일과 SBOM을 패키지 이름·버전 쌍으로 대조했다. 양쪽 모두 고유 65개이고 차집합은 비어 있었다. [별도 PR의 모바일 잠금파일](https://github.com/esm5678-dot/TRIP-FIXER/blob/169caee369b18bfebf2a7109c5d4bbd527360a56/mobile/package-lock.json)에는 고유 156개가 있고 이 중 124개는 웹 SBOM에 없다. 기본 출전물은 두 폰에서 여는 웹이다. 네이티브 빌드를 실제로 인계하는 경우에만 그 빌드의 별도 잠금파일과 네이티브 의존성까지 대조한다. 검수 기록에는 대상 커밋·빌드 환경·범위를 붙인다.
+2. **사용한 아이콘의 고지를 찾을 수 있는가.** 모바일·제품 리뷰어는 실제 폼의 Check 아이콘을 추적했다. 리허설 SBOM의 lucide-react 1.80.0 행은 ISC로 표시되며, 상류는 Check를 Feather 유래 MIT 목록에 수록한다. 두 리허설 버전의 고지 파일에 ISC와 MIT가 모두 있었다. 당일 인수자는 사용한 아이콘 하나를 골라 소스의 import, 설치한 버전, 해당 버전의 라이선스 원문, 인수본의 고지 위치를 연결한다. [리허설 폼](https://github.com/esm5678-dot/TRIP-FIXER/blob/8649c71636e154e5c737d9dd428b8b397a9dbaac/components/SetupForm.tsx) · [Lucide 공식 라이선스](https://lucide.dev/license)
+
+잠금파일로 만든 목록은 빌드 전 후보를 포함한다. 예를 들어 LGPL 표기가 있는 플랫폼 패키지를 발견하면 해당 배포의 파일 목록·빌드 추적 자료를 대조해 포함·제외·미확인을 표시한다. 사용 조건이나 인수 가능 여부가 불분명한 부품은 근거와 함께 운영진에게 확인하고, 필요하면 해당 기능·의존성을 뺀 버전으로 다시 빌드해 확인한다. 팀이 배포 파일을 볼 수 없는 항목은 미확인으로 인계한다. [npm의 잠금파일 모드](https://docs.npmjs.com/cli/v11/commands/npm-sbom/#package-lock-only-mode) · [재단 FAQ](https://prompt2026.sto.or.kr/)
